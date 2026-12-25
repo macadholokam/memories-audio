@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Letters Meme Audio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #D4AF37;
+      background: linear-gradient(145deg, #1A1610, #0B0A08);
+      color: #F6D778;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease, border-color 0.2s ease;
+    }
+    .audio-btn:hover {
+      transform: scale(1.04);
+      border-color: #FFF0B0;
+    }
+    .audio-btn.playing {
+      background: linear-gradient(135deg, #D4AF37, #9B7116);
+      color: #0B0A08;
+      border-color: #FFF4C8;
+    }
+  </style>
+</head>
+<body>
+  <button id="playBtn" class="audio-btn" type="button">
+    <span id="icon">▶</span>
+    <span id="label">Tap to Play</span>
+  </button>
+  <audio id="track" src="letters.mp3" preload="metadata"></audio>
+
+  <script>
+    const btn = document.getElementById('playBtn');
+    const icon = document.getElementById('icon');
+    const label = document.getElementById('label');
+    const audio = document.getElementById('track');
+
+    function resetBtn() {
+      btn.classList.remove('playing');
+      icon.textContent = '▶';
+      label.textContent = 'Tap to Play';
+    }
+
+    btn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.currentTime = 0;
+        audio.play();
+        btn.classList.add('playing');
+        icon.textContent = '⏸';
+        label.textContent = 'Stop';
+      } else {
+        audio.pause();
+        audio.currentTime = 0;
+        resetBtn();
+      }
+    });
+
+    audio.addEventListener('ended', resetBtn);
+  </script>
+</body>
+</html>
