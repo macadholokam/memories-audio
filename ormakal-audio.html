@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body { margin: 0; background: transparent; display: flex; justify-content: center; align-items: center; min-height: 60px; font-family: 'Montserrat', system-ui, sans-serif; }
+  .audio-btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; border-radius: 999px; cursor: pointer;
+    background: linear-gradient(180deg, #1b160c 0%, #070605 100%);
+    border: 1.5px solid #d4af37; color: #f5df96; font-size: 13px; font-weight: 600; letter-spacing: 0.6px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.7), 0 0 12px rgba(212,175,55,0.2); transition: all 0.25s ease;
+  }
+  .audio-btn:hover { border-color: #fff0a8; color: #fff0a8; box-shadow: 0 4px 20px rgba(212,175,55,0.45); transform: translateY(-1px); }
+  .audio-btn.playing { background: linear-gradient(135deg, #b8861b 0%, #ecc551 50%, #9e7112 100%); color: #0a0804; border-color: #fff2b2; box-shadow: 0 0 22px rgba(212,175,55,0.6); }
+</style>
+</head>
+<body>
+  <audio id="bgAudio" src="https://macadholokam.github.io/memories-audio/Ormakal.mp3" loop></audio>
+  <button id="toggleBtn" class="audio-btn" onclick="toggleAudio()">▶ Play Audio</button>
+  <script>
+    const audio = document.getElementById('bgAudio');
+    const btn = document.getElementById('toggleBtn');
+    function toggleAudio() {
+      if (audio.paused) { audio.play(); btn.textContent = '⏸ Pause Audio'; btn.classList.add('playing'); }
+      else { audio.pause(); btn.textContent = '▶ Play Audio'; btn.classList.remove('playing'); }
+    }
+  </script>
+</body>
+</html>
